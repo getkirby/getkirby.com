@@ -35,8 +35,8 @@ return [
 	'pppFactors' => (@include __DIR__ . '/buy.ppp.php') ?: [],
 	'revenueLimit' => 1000000,
 	'sale' => [
-		'start'    => '2026-09-14',
-		'end'      => '2026-09-28',
+		'start'    => '2026-11-30',
+		'end'      => '2026-12-14',
 		'discount' => 20
 	],
 	'quantities' => [
