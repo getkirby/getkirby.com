@@ -2,6 +2,7 @@
 
 use Kirby\Cms\License;
 use Kirby\Content\Field;
+use Kirby\Data\Data;
 use Kirby\Github\Github;
 use Kirby\Toolkit\A;
 use Kirby\Toolkit\Collection;
@@ -128,8 +129,7 @@ class SecurityPage extends DefaultPage
 				'initialRelease'     => $initialRelease,
 				'endOfActiveSupport' => $nextRelease,
 				'endOfLife'          => date('Y-m-d', strtotime($initialRelease . ' + 3 years')),
-				'latest'             => page('releases/' . $major)?->latestRelease(),
-				'php'                => $this->kirby()->option('versions')[$major]['php'] ?? null
+				'latest'             => page('releases/' . $major)?->latestRelease()
 			];
 		}
 
@@ -184,6 +184,7 @@ class SecurityPage extends DefaultPage
 			$this->kirby()->version() => [
 				'status'      => 'latest',
 				'description' => 'Latest Kirby release',
+				'php'         => Data::read($this->kirby()->root('kirby') . '/composer.json')['require']['php'] ?? null,
 			],
 			'>=' . $this->kirbyVersionNoVulnerabilities() => [
 				'status'      => 'no-vulnerabilities',
@@ -205,7 +206,6 @@ class SecurityPage extends DefaultPage
 				'initialRelease'     => $version['initialRelease'],
 				'endOfActiveSupport' => $version['endOfActiveSupport'],
 				'endOfLife'          => $version['endOfLife'],
-				'php'                => $version['php'] ?? null,
 			];
 		}
 
