@@ -15,7 +15,7 @@
 			$page->releaseShow()->value(),
 			$page->image('release-show.jpg'),
 			['sizes' => '(min-width: 1440px) 1248px, (min-width: 1152px) calc(100vw - 192px), (min-width: 480px) calc(100vw - 96px), calc(100vw - 48px)'],
-			['title' => 'Kirby 6 release show']
+			['title' => $page->title() . ' release show']
 		) ?>
 	</figure>
 </section>

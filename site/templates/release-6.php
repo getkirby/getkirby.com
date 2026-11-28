@@ -27,7 +27,7 @@
 	<?php endforeach ?>
 </article>
 
-<?php snippet('templates/release-6/release-show') ?>
+<?php snippet('templates/releases/release-show') ?>
 
 <?php snippet('templates/release-6/migration') ?>
 

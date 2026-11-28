@@ -27,6 +27,8 @@
 	<?php endforeach ?>
 </article>
 
+<?php snippet('templates/releases/release-show') ?>
+
 <?php snippet('templates/releases/get-started', slots: true) ?>
 <p class="text-lg text-center mb-12">
 	Kirby 5 is a <strong>free upgrade</strong> for everyone with a <a href="/buy" class="link">valid Kirby Basic or Enterprise license</a>.
