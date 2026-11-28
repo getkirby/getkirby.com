@@ -36,6 +36,7 @@ return [
 		'description' => 'is not the most current version of Kirby and should not be used for new projects.',
 		'link'        => 'https://v4.getkirby.com/docs',
 		'repo'        => 'https://github.com/getkirby',
+		'php'         => '~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0',
 	],
 	'5' => [
 		'title'       => 'Kirby 5',
@@ -45,6 +46,7 @@ return [
 		'description' => 'is not the most current version of Kirby and should not be used for new projects.',
 		'link'        => 'https://v5.getkirby.com/docs',
 		'repo'        => 'https://github.com/getkirby',
+		'php'         => '~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0',
 	],
 	'6' => [
 		'title'       => 'Kirby 6',
@@ -54,5 +56,6 @@ return [
 		'description' => 'is the latest version of Kirby. <br><strong class="color-black">Start new projects with this version!</strong>',
 		'link'        => 'https://getkirby.com/docs',
 		'repo'        => 'https://github.com/getkirby',
+		'php'         => '~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0',
 	],
 ];

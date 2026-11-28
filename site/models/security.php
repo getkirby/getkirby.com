@@ -128,7 +128,8 @@ class SecurityPage extends DefaultPage
 				'initialRelease'     => $initialRelease,
 				'endOfActiveSupport' => $nextRelease,
 				'endOfLife'          => date('Y-m-d', strtotime($initialRelease . ' + 3 years')),
-				'latest'             => page('releases/' . $major)?->latestRelease()
+				'latest'             => page('releases/' . $major)?->latestRelease(),
+				'php'                => $this->kirby()->option('versions')[$major]['php'] ?? null
 			];
 		}
 
@@ -204,6 +205,7 @@ class SecurityPage extends DefaultPage
 				'initialRelease'     => $version['initialRelease'],
 				'endOfActiveSupport' => $version['endOfActiveSupport'],
 				'endOfLife'          => $version['endOfLife'],
+				'php'                => $version['php'] ?? null,
 			];
 		}
 
