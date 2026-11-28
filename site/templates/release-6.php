@@ -27,6 +27,8 @@
 	<?php endforeach ?>
 </article>
 
+<?php snippet('templates/release-6/release-show') ?>
+
 <?php snippet('templates/release-6/migration') ?>
 
 <?php snippet('templates/releases/get-started', slots: true) ?>

@@ -23,3 +23,7 @@ Cover: - kirby-6-0.png
 ----
 
 ogimage: opengraph.png
+
+----
+
+ReleaseShow: https://www.youtube.com/watch?v=vWnpWX6JaMM

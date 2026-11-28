@@ -189,7 +189,10 @@ function video(
 		'referrerpolicy' => 'strict-origin-when-cross-origin'
 	]);
 
-	return snippet('video', compact('attr', 'iframe', 'url', 'poster'), true);
+	return snippet('video', [
+		...compact('attr', 'iframe', 'url', 'poster'),
+		'sizes' => $options['sizes'] ?? null
+	], true);
 }
 
 if (function_exists('xml') === false) {
