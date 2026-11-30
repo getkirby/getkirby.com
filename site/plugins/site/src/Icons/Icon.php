@@ -46,8 +46,8 @@ class Icon
 	{
 		// Load the Panel SVG sprite
 		if (isset(static::$panel) === false) {
-			$root  = App::instance()->root();
-			$root .= '/kirby/panel/dist/img/icons.svg';
+			$root  = App::instance()->root('kirby');
+			$root .= '/panel/dist/img/icons.svg';
 			$panel = new SimpleXmlElement(svg($root));
 			$panel->registerXPathNamespace('svg', 'http://www.w3.org/2000/svg');
 			static::$panel = $panel;

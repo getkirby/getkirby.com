@@ -11,7 +11,7 @@ use Kirby\Http\Remote;
  *                 (otherwise printed to stdout as a PHP array)
  */
 
-require_once dirname(__DIR__, 4) . '/kirby/bootstrap.php';
+require_once dirname(__DIR__, 4) . '/vendor/autoload.php';
 
 $factors = [];
 
