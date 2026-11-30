@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a6bcf004ad56f3fa185d02d3ba27458d",
+    "content-hash": "75ae60412327ef194fab7b490d5ad387",
     "packages": [
         {
             "name": "christian-riesen/base32",
@@ -1381,5 +1381,5 @@
         "php": "~8.5.0"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

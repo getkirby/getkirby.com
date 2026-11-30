@@ -34,6 +34,16 @@ class Thumbnail
 		$this->data();
 	}
 
+	/**
+	 * Project root that Typst may read from; spans the
+	 * content, the cache and the public assets
+	 */
+	protected static function base(): string
+	{
+		$kirby = App::instance();
+		return $kirby->root('base') ?? $kirby->root('index');
+	}
+
 	protected static function cache(): string
 	{
 		return App::instance()->cache('kirby.meta')->root();
@@ -134,7 +144,7 @@ class Thumbnail
 	}
 
 	/**
-	 * Image path relative to the index root;
+	 * Image path relative to the project root;
 	 * remote images get cached locally for Typst
 	 */
 	protected function imagePath(): string|null
@@ -150,9 +160,8 @@ class Thumbnail
 			return null;
 		}
 
-		$kirby = App::instance();
-		$index = $kirby->root('index');
-		$root  = $this->image->root();
+		$base = static::base();
+		$root = $this->image->root();
 
 		if (is_file($root) === false) {
 			$root = static::cache() . '/remote/' . sha1($this->image->url()) . '.' . $extension;
@@ -172,11 +181,11 @@ class Thumbnail
 			}
 		}
 
-		if (str_starts_with($root, $index . '/') === false) {
+		if (str_starts_with($root, $base . '/') === false) {
 			return null;
 		}
 
-		return substr($root, strlen($index));
+		return substr($root, strlen($base));
 	}
 
 	/**
@@ -212,7 +221,7 @@ class Thumbnail
 	protected function png(): string
 	{
 		$inputs = $this->inputs();
-		$image  = App::instance()->root('index') . ($inputs['image'] ?? '');
+		$image  = static::base() . ($inputs['image'] ?? '');
 		$key    = sha1(json_encode([
 			$inputs,
 			md5_file(static::TEMPLATE),
@@ -249,7 +258,7 @@ class Thumbnail
 		$command = [
 			$kirby->option('kirby.meta.typst', 'typst'),
 			'compile',
-			'--root', $kirby->root('index'),
+			'--root', static::base(),
 			'--font-path', __DIR__ . '/assets',
 			'--ignore-system-fonts',
 			'--format', 'png',

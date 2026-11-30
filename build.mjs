@@ -5,12 +5,12 @@ await esbuild.build({
 	logLevel: "info",
 
 	entryPoints: [
-		"assets/css/index.css",
-		"assets/css/layouts/*.css",
-		"assets/js/index.js",
-		"assets/js/layouts/*.js",
-		"assets/js/libraries/*.js",
-		"assets/js/templates/*.js",
+		"public/assets/css/index.css",
+		"public/assets/css/layouts/*.css",
+		"public/assets/js/index.js",
+		"public/assets/js/layouts/*.js",
+		"public/assets/js/libraries/*.js",
+		"public/assets/js/templates/*.js",
 	],
 
 	// export JS files as modules
@@ -29,6 +29,6 @@ await esbuild.build({
 	loader: {".svg": "dataurl"},
 
 	// store output files in the dist folder, keep folder hierarchy
-	outdir: "assets/dist",
-	outbase: "assets",
+	outdir: "public/assets/dist",
+	outbase: "public/assets",
 });
