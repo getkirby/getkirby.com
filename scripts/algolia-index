@@ -23,11 +23,12 @@ define('KIRBY_HELPER_VIDEO', false);
 $root = dirname(__DIR__);
 
 // load Kirby
-require $root . '/kirby/bootstrap.php';
+require $root . '/vendor/autoload.php';
 
 $props = [
   'roots' => [
-      'index'   => $root,
+      'index'   => $root . '/public',
+      'base'    => $root,
       'content' => $root . '/content',
       'site'    => $root . '/site',
   ],

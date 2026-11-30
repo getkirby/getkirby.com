@@ -10,7 +10,7 @@
 	"scripts": {
 		"start": [
 			"Composer\\Config::disableProcessTimeout",
-			"@php -S localhost:8181 kirby/router.php"
+			"@php -S localhost:8181 -t public vendor/getkirby/cms/router.php"
 		],
 		"fix": "cpx getkirby/php-cs:0.3.0 fix",
 		"test": "@composer --working-dir=site/plugins/site run test --"
@@ -20,5 +20,8 @@
 		"allow-plugins": {
 			"getkirby/composer-installer": true
 		}
+	},
+	"extra": {
+		"kirby-cms-path": false
 	}
 }
