@@ -2,6 +2,7 @@
 
 use Kirby\Cms\License;
 use Kirby\Content\Field;
+use Kirby\Data\Data;
 use Kirby\Github\Github;
 use Kirby\Toolkit\A;
 use Kirby\Toolkit\Collection;
@@ -183,6 +184,7 @@ class SecurityPage extends DefaultPage
 			$this->kirby()->version() => [
 				'status'      => 'latest',
 				'description' => 'Latest Kirby release',
+				'php'         => Data::read($this->kirby()->root('kirby') . '/composer.json')['require']['php'] ?? null,
 			],
 			'>=' . $this->kirbyVersionNoVulnerabilities() => [
 				'status'      => 'no-vulnerabilities',
