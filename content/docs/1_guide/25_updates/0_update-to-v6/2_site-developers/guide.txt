@@ -53,6 +53,10 @@ This affects every YAML file Kirby reads, especially your **blueprints**, and th
 All of these worked with Spyc, but fail with Symfony YAML:
 
 ```yaml "/site/blueprints/pages/article.yml"
+options:
+  delete:
+    admin: true
+    *: false                         # starts with *
 fields:
   twitter:
     type: text
@@ -77,11 +81,11 @@ fields:
 Page and file blueprints with a YAML error silently fall back to the default blueprint. If the fields of a page or file are suddenly gone, check its blueprint. Where Kirby shows the error, it tells you the line of the first problem, e.g.:
 
 ```
-The reserved indicator "@" cannot start a plain scalar; you need to quote the scalar at line 4 (near "placeholder: @yourhandle").
+The reserved indicator "@" cannot start a plain scalar; you need to quote the scalar at line 8 (near "placeholder: @yourhandle").
 ```
 
 ```
-Found unknown escape character "\d" at line 19 (near "pattern: "^\d{5}$"").
+Found unknown escape character "\d" at line 23 (near "pattern: "^\d{5}$"").
 ```
 
 Other common errors:
@@ -90,9 +94,13 @@ Other common errors:
 - `Duplicate key "text" detected`: Spyc silently used the last definition. Remove or rename the duplicate.
 - `Unexpected characters near " world"`: a value that starts with a quoted part, e.g. `label: "Hello" world`. Quote the entire value.
 
-**What to do:** wrap such values in quotes. Use single quotes for values with backslashes, e.g. regular expressions:
+**What to do:** wrap such values and keys in quotes. Use single quotes for values with backslashes, e.g. regular expressions:
 
 ```yaml "/site/blueprints/pages/article.yml"
+options:
+  delete:
+    admin: true
+    "*": false
 fields:
   twitter:
     type: text
