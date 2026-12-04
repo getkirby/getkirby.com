@@ -1,3 +1,31 @@
+<?php
+
+use Kirby\Toolkit\Str;
+
+$milestones = [
+	[
+		'title' => 'beta',
+		'date'  => new DateTimeImmutable('2011-01-01'),
+		'label' => 'early 2011'
+	]
+];
+
+foreach (option('versions') as $version) {
+	$milestones[] = [
+		'title' => $version['mainVersion'] . '.0',
+		'date'  => new DateTimeImmutable(Str::before($version['since'] . ' - ', ' - ')),
+	];
+}
+
+// the width of each step reflects the years until the next release
+foreach ($milestones as $index => $milestone) {
+	$next = $milestones[$index + 1]['date'] ?? new DateTimeImmutable();
+	$diff = $milestone['date']->diff($next);
+
+	$milestones[$index]['grow'] = max(1, round($diff->y + $diff->m / 12, 1));
+}
+
+?>
 <style>
 .roadmap {
 	position: relative;
@@ -40,26 +68,12 @@
 		'text'  => 'We know how important it is that you can trust your content management system not to vanish the next day. That’s why we build our business on a sustainable model with a reliable roadmap. Kirby has been around and profitable for over a decade. We plan for the next decade.'
 	]) ?>
 	<ul class="roadmap flex justify-between mb-24">
-		<li style="flex-grow: 1">
-			<p class="h2">beta</p>
-			<p class="font-mono text-xs">early 2011</p>
+		<?php foreach ($milestones as $milestone): ?>
+		<li style="flex-grow: <?= $milestone['grow'] ?>">
+			<p class="h2"><?= $milestone['title'] ?></p>
+			<p class="font-mono text-xs"><?= $milestone['label'] ?? $milestone['date']->format('F Y') ?></p>
 		</li>
-		<li style="flex-grow: 2">
-			<p class="h2">1.0</p>
-			<p class="font-mono text-xs">January 2012</p>
-		</li>
-		<li style="flex-grow: 4">
-			<p class="h2">2.0</p>
-			<p class="font-mono text-xs">Mid 2014</p>
-		</li>
-		<li style="flex-grow: 4">
-			<p class="h2">3.0</p>
-			<p class="font-mono text-xs">January 2019</p>
-		</li>
-		<li style="flex-grow: 2">
-			<p class="h2">4.0</p>
-			<p class="font-mono text-xs">November 2023</p>
-		</li>
+		<?php endforeach ?>
 		<li></li>
 	</ul>
 
