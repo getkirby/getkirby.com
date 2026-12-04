@@ -6,7 +6,7 @@ $milestones = [
 	[
 		'title' => 'beta',
 		'date'  => new DateTimeImmutable('2011-01-01'),
-		'label' => 'early 2011'
+		'month' => 'early',
 	]
 ];
 
@@ -29,6 +29,23 @@ foreach ($milestones as $index => $milestone) {
 <style>
 .roadmap {
 	position: relative;
+}
+.roadmap-version {
+	font-size: var(--text-lg);
+	line-height: 1.125;
+}
+.roadmap-month {
+	display: none;
+}
+@media screen and (min-width: 40rem) {
+	.roadmap-version {
+		font-size: var(--text-3xl);
+	}
+}
+@media screen and (min-width: 60rem) {
+	.roadmap-month {
+		display: inline;
+	}
 }
 .roadmap::after,
 .roadmap li::after {
@@ -70,8 +87,11 @@ foreach ($milestones as $index => $milestone) {
 	<ul class="roadmap flex justify-between mb-24">
 		<?php foreach ($milestones as $milestone): ?>
 		<li style="flex-grow: <?= $milestone['grow'] ?>">
-			<p class="h2"><?= $milestone['title'] ?></p>
-			<p class="font-mono text-xs"><?= $milestone['label'] ?? $milestone['date']->format('F Y') ?></p>
+			<p class="roadmap-version"><?= $milestone['title'] ?></p>
+			<p class="font-mono text-xs">
+				<span class="roadmap-month"><?= $milestone['month'] ?? $milestone['date']->format('F') ?></span>
+				<?= $milestone['date']->format('Y') ?>
+			</p>
 		</li>
 		<?php endforeach ?>
 		<li></li>
