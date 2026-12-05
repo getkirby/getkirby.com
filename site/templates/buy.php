@@ -251,6 +251,9 @@ createApp({
 	get netLicenseAmount() {
 		return this.price * this.quantity;
 	},
+	get netLicenseRegularAmount() {
+		return this.locale.prices[this.product].regular * this.quantity;
+	},
 	get price() {
 		return this.locale.prices[this.product].sale;
 	},
