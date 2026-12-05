@@ -165,7 +165,15 @@
 									</select>
 								</div>
 							</th>
-							<td>{{ amount(netLicenseAmount) }}</td>
+							<td>
+								<?php if ($sale->isActive()): ?>
+								<span class="price px-1" data-regular>
+									{{ amount(netLicenseRegularAmount) }}
+								</span>
+								<?php endif ?>
+
+								{{ amount(netLicenseAmount) }}
+							</td>
 						</tr>
 						<tr v-if="discountRate">
 							<th>
