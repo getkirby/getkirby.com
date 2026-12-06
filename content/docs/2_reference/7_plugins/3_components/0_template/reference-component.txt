@@ -13,8 +13,8 @@ Kirby::plugin(
     name: 'my/template',
     extends: [
         'components' => [
-            'template' => function (Kirby $kirby, string $name, string $contentType = null) {
-                return new CustomTemplate($name, $contentType);
+            'template' => function (Kirby $kirby, string $name, string $contentType = 'html', string $defaultType = 'html') {
+                return new CustomTemplate($name, $contentType, $defaultType);
             }
         ]
     ]
