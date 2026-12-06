@@ -5,7 +5,7 @@
  */
 
 $major    = (int)Kirby::version();
-$previous = option('versions')[$major - 1] ?? null;
+$previous = page('docs/archive')->kirbyVersions()[$major - 1] ?? null;
 ?>
 # <?= $site->title() ?> Docs
 

@@ -23,7 +23,6 @@ return [
 		// 'driver' => 'im'
 	],
 	'topbar'     => true,
-	'versions'   => require __DIR__ . '/versions.php',
 	'content' => [
 		'locking' => false,
 		'uuid'    => false

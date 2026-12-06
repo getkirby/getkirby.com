@@ -10,10 +10,10 @@ $milestones = [
 	]
 ];
 
-foreach (option('versions') as $version) {
+foreach (page('docs/archive')->kirbyVersions() as $version) {
 	$milestones[] = [
 		'title' => $version['mainVersion'] . '.0',
-		'date'  => new DateTimeImmutable(Str::before($version['since'] . ' - ', ' - ')),
+		'date'  => new DateTimeImmutable(Str::before($version['since'] . ' – ', ' – ')),
 	];
 }
 
