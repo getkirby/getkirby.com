@@ -145,7 +145,7 @@ class SecurityPage extends DefaultPage
 	 * Merges the entries of all minor versions of a
 	 * major version into one entry for display
 	 */
-	protected function kirbyVersionsByMajor(): array
+	public function kirbyVersionsByMajor(): array
 	{
 		$majors = [];
 

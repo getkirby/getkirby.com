@@ -42,7 +42,7 @@ class ReleasePage extends DefaultPage
 
 	public function docs(): Field
 	{
-		$link = $this->kirby()->option('versions')[$this->versionField()->value()]['link'] ?? null;
+		$link = $this->kirby()->page('docs/archive')->kirbyVersions()[$this->versionField()->value()]['link'] ?? null;
 
 		return parent::docs()->or($link);
 	}

@@ -1,12 +1,7 @@
 <?php
 
-use Kirby\Cms\App;
-
-return function (App $kirby) {
+return function (ArchivePage $page) {
 	return [
-		'versions' => array_filter(
-			array_reverse($kirby->option('versions')),
-			fn ($item) => $item['hasDocs'] ?? null === true
-		)
+		'versions' => array_reverse($page->kirbyVersions())
 	];
 };
