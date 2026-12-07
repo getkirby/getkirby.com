@@ -22,7 +22,6 @@ class ArchivePage extends DefaultPage
 
 			$versions[$number] = [
 				'title'       => 'Kirby ' . $number,
-				'hasDocs'     => true,
 				'mainVersion' => $number,
 				'since'       => $since,
 				'description' => $description,
