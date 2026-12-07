@@ -26,7 +26,7 @@ class ArchivePage extends DefaultPage
 				'mainVersion' => $number,
 				'since'       => $since,
 				'description' => $description,
-				'link'        => 'https://' . ($version['status'] !== 'active-support' ? 'v' . $number . '.' : '') . 'getkirby.com',
+				'link'        => 'https://' . ($version['status'] !== 'active-support' ? 'v' . $number . '.' : '') . 'getkirby.com/docs',
 				'repo'        => 'https://github.com/getkirby' . ($number === '1' || $number === '2' ? '-v' . $number : ''),
 			];
 		}
