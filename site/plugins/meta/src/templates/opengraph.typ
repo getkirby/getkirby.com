@@ -39,7 +39,7 @@
   dx: -calc.rem(seed, 3000 - 1200) * 1pt,
   dy: -calc.rem(seed, 2000 - 630) * 1pt,
   image(
-    "/assets/patterns/" + pattern + ".jpg",
+    "/public/assets/patterns/" + pattern + ".jpg",
     width: 3000pt,
     height: 2000pt,
   ),
@@ -71,7 +71,7 @@
   }
 }
 
-#let signet = read("/assets/images/kirby-signet.svg").replace("<path ", "<path fill=\"#ffffff\" ")
+#let signet = read("/public/assets/images/kirby-signet.svg").replace("<path ", "<path fill=\"#ffffff\" ")
 #place(dx: pad, dy: pad, image(bytes(signet), format: "svg", height: 80pt))
 
 // Allow breaks after `/`, `\`, `::` and `->`
