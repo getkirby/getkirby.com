@@ -5,7 +5,7 @@
 	"homepage": "https://getkirby.com",
 	"require": {
 		"php": "~8.5.0",
-		"getkirby/cms": "6.0.2"
+		"getkirby/cms": "6.0.3"
 	},
 	"scripts": {
 		"start": [

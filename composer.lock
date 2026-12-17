@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "41148f6dc4a1cecb16cf9fec93d7f58c",
+    "content-hash": "4d2b02e9607214feea20d94254fc6326",
     "packages": [
         {
             "name": "christian-riesen/base32",
@@ -391,16 +391,16 @@
         },
         {
             "name": "getkirby/cms",
-            "version": "6.0.2",
+            "version": "6.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/getkirby/kirby.git",
-                "reference": "2593005d8529a5fd05119ea6501a09cff9881540"
+                "reference": "400570d3450b5e0071973046933533de1186fec7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/getkirby/kirby/zipball/2593005d8529a5fd05119ea6501a09cff9881540",
-                "reference": "2593005d8529a5fd05119ea6501a09cff9881540",
+                "url": "https://api.github.com/repos/getkirby/kirby/zipball/400570d3450b5e0071973046933533de1186fec7",
+                "reference": "400570d3450b5e0071973046933533de1186fec7",
                 "shasum": ""
             },
             "require": {
@@ -487,8 +487,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-12-09T10:03:44+00:00",
-            "published-time": "2026-12-09T10:12:23+00:00"
+            "time": "2026-12-17T11:49:50+00:00",
+            "published-time": "2026-12-17T11:53:49+00:00"
         },
         {
             "name": "getkirby/composer-installer",
