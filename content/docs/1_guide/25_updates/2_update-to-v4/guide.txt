@@ -72,9 +72,7 @@ The Panel in Kirby 4 supports the following modern browser versions:
 
 Kirby 4 is a major release and requires a license upgrade. Licenses for Kirby&nbsp;4+ (link: license/2023-11-28/summary text: include free feature updates for three years from the time of activation).
 
-All Kirby 3 licenses not activated before Jan 1, 2023 can be upgraded to the new licensing model for free.
-
-For everyone else, we offer an attractive upgrade price, no matter if you have a license for Kirby 1, Kirby 2 or Kirby 3.
+We offer an attractive upgrade price, no matter if you have a license for Kirby 1, Kirby 2 or Kirby 3.
 
 You can perform the upgrade directly from the Kirby 4 Panel of your site or via our (link: https://hub.getkirby.com text: license hub).
 
