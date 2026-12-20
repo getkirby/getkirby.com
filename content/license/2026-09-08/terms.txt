@@ -5,7 +5,7 @@ Title: Kirby End User License Agreement
 Validity:
 
 **Effective since:** Publication on the Kirby website on September 8, 2026
-This version applies to all licenses that were purchased on or after November 28, 2023.
+**Superseded by:** Version (link: license/2026-12-21 text: 2026-12-21)
 
 ----
 

@@ -1,0 +1,15 @@
+Title: EULA 2026-12-21: Summary of changes
+
+----
+
+Intro:
+
+This EULA update clarifies the applicable law.
+
+----
+
+Text:
+
+## Clarifications
+
+- We have clarified that only German law applies to all disputes in connection with licensing.
