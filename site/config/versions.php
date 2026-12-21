@@ -88,7 +88,7 @@ return [
 		'mainVersion' => '5',
 		'since'       => 'June 2025',
 		'description' => 'is the latest version of Kirby. <br><strong class="color-black">Start new projects with this version!</strong>',
-		'link'        => 'https://getkirby.com/docs',
+		'link'        => 'https://v5.getkirby.com/docs',
 		'repo'        => 'https://github.com/getkirby',
 	],
 ];
