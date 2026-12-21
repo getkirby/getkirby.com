@@ -15,14 +15,19 @@ class SnapshotTest extends TestCase
 
 	protected string $root;
 
-	protected function redirect(string $location): array
-	{
-		return ['status' => 302, 'location' => $location, 'from' => null];
-	}
-
 	public function setUp(): void
 	{
 		$this->root = sys_get_temp_dir() . '/kirby-archive-snapshot-' . uniqid();
+	}
+
+	public function tearDown(): void
+	{
+		Dir::remove($this->root);
+	}
+
+	protected function redirect(string $location): array
+	{
+		return ['status' => 302, 'location' => $location, 'from' => null];
 	}
 
 	protected function snapshot(array $results = []): Snapshot
@@ -33,11 +38,6 @@ class SnapshotTest extends TestCase
 		$snapshot->crawler->results = $results;
 
 		return $snapshot;
-	}
-
-	public function tearDown(): void
-	{
-		Dir::remove($this->root);
 	}
 
 	public function testNginx(): void
