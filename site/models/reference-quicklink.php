@@ -3,7 +3,6 @@
 use Kirby\Cms\Pages;
 use Kirby\Content\Field;
 use Kirby\Template\Template;
-use Kirby\Toolkit\Str;
 
 class ReferenceQuickLinkPage extends DefaultPage
 {
@@ -26,10 +25,12 @@ class ReferenceQuickLinkPage extends DefaultPage
 		$children = [];
 
 		if ($field->isNotEmpty()) {
-			foreach ($field->yaml() as $menu) {
+			foreach ($field->yaml() as $index => $menu) {
 				$children[] = match ($menu) {
+					// a random slug could match a sibling page
+					// (e.g. `cms`) and replace it in the menu
 					'--' => [
-						'slug'     => Str::random(3),
+						'slug'     => '_separator-' . $index,
 						'template' => 'separator',
 						'num'      => 0
 					],

@@ -40,7 +40,7 @@ class ReferenceClassesPage extends ReferenceSectionPage
 			...$children,
 			...ReferenceQuickLinkPage::childrenFromContentField($this->menu()),
 			[
-				'slug'     => '_' . Str::random(10),
+				'slug'     => '_separator',
 				'template' => 'separator',
 				'num'      => 0
 			],
