@@ -9,6 +9,8 @@ class GlossaryEntryPage extends DefaultPage
 
 	public function menuUrl(): string
 	{
-		return $this->link()->toUrl() ?? $this->url();
+		// without a link of its own, an entry would redirect to itself,
+		// so it points to its explanation on the glossary page instead
+		return $this->link()->toUrl() ?? $this->parent()->url() . '#' . $this->slug();
 	}
 }
