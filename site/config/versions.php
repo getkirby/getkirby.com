@@ -61,7 +61,7 @@ return [
 		'mainVersion' => '3',
 		'since'       => 'Jan 2023 - Nov 2023',
 		'description' => 'is not the most current version of Kirby and should not be used for new projects.',
-		'link'        => 'https://v39.getkirby.com/docs',
+		'link'        => 'https://v3.getkirby.com/docs',
 		'repo'        => 'https://github.com/getkirby',
 	],
 	'3.10' => [
@@ -70,7 +70,7 @@ return [
 		'mainVersion' => '3',
 		'since'       => 'Nov 2023',
 		'description' => 'is not the most current version of Kirby and should not be used for new projects.',
-		'link'        => 'https://v39.getkirby.com/docs',
+		'link'        => 'https://v3.getkirby.com/docs',
 		'repo'        => 'https://github.com/getkirby',
 	],
 	'4' => [
