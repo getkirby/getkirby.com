@@ -45,7 +45,7 @@ class SnapshotCommand extends Command
 			],
 			'output' => [
 				'longPrefix'  => 'output',
-				'description' => 'Folder for the snapshot (default: `snapshot` in the site root)'
+				'description' => 'Folder for the snapshot (default: `snapshot/<host>` in the site root)'
 			],
 			'fallback' => [
 				'longPrefix'   => 'fallback',
@@ -69,8 +69,9 @@ class SnapshotCommand extends Command
 	public static function command(CLI $cli): void
 	{
 		$kirby   = $cli->kirby();
+		$url     = rtrim($cli->arg('url'), '/');
 		$archive = $cli->arg('archive');
-		$output  = $cli->arg('output') ?: $kirby->root('index') . '/snapshot';
+		$output  = $cli->arg('output') ?: ($kirby->root('base') ?? $kirby->root('index')) . '/snapshot/' . parse_url($url, PHP_URL_HOST);
 		$paths   = null;
 
 		// the server runs in the archive folder,
@@ -93,10 +94,10 @@ class SnapshotCommand extends Command
 			Dir::remove($output . '/public');
 		}
 
-		$root   = $archive ?: $kirby->root('index');
+		// archives keep Kirby in their `kirby` folder
 		$server = new Server(
-			root: $root,
-			router: $root . '/kirby/router.php',
+			root: $archive ?: $kirby->root('index'),
+			router: ($archive ? $archive . '/kirby' : $kirby->root('kirby')) . '/router.php',
 			workers: $cli->arg('workers'),
 			php: $cli->arg('php') ?: PHP_BINARY
 		);
@@ -115,7 +116,7 @@ class SnapshotCommand extends Command
 		}
 
 		$snapshot = new Snapshot(
-			url: rtrim($cli->arg('url'), '/'),
+			url: $url,
 			root: $output,
 			include: Str::split($cli->arg('include')),
 			fallback: rtrim($cli->arg('fallback'), '/'),
