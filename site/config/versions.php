@@ -159,7 +159,7 @@ return [
 		'mainVersion' => '3',
 		'since'       => 'Jan 2023',
 		'description' => 'is the latest version of Kirby. <br><strong class="color-black">Start new projects with this version!',
-		'link'        => 'https://getkirby.com/docs',
+		'link'        => 'https://v3.getkirby.com/docs',
 		'repo'        => 'https://github.com/getkirby',
 		'subreleases' => [
 			'3.9.1',
