@@ -65,7 +65,7 @@ You can paste content from documents and websites into a blocks field, and Kirby
 
 ## Remove one or multiple blocks
 
-To remove the selected block(s), click/tap the trash icon or use the keyboard shortcut `Meta + Backspace`
+To remove the selected block(s), click/tap the trash icon or use the keyboard shortcut `Ctrl + Backspace` while the block itself, not a text field inside it, has focus.
 
 ## Change block type
 
@@ -126,11 +126,11 @@ The duplicated block is inserted after the selected block.
 
 To split an existing block into two blocks,
 1. Move the cursor to the position where you want to split the blocks,
-2. Split with keyboard shortcut `Meta + Enter` or select `Split` from the dropdown menu.
+2. Split with keyboard shortcut `Cmd/Ctrl + Enter` or select `Split` from the dropdown menu.
 
 To merge blocks
 1. Select the blocks to merge.
-2. Merge with keyboard shortcut `Meta + J` or click/tap the `Merge` button.
+2. Merge with keyboard shortcut `Ctrl + J` or click/tap the `Merge` button.
 
 ## Copy all blocks
 
@@ -149,7 +149,6 @@ Enhanced keyboard shortcuts:
 Shortcut | Description |
 | ---- | ---- |
 | Ctrl + Backspace | Remove selected block |
-| Ctrl + arrow up/down | Move focus up/down |
 | Ctrl + Shift + arrow up/down | Move blocks up/down |
 | Ctrl + Alt + arrow up/down | Extend selection up/down |
 | Cmd/Ctrl + Enter | Split blocks |
