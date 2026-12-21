@@ -11,7 +11,8 @@ use Kirby\Toolkit\Str;
 
 /**
  * `kirby archive:snapshot https://v5.getkirby.com`
- * on an archive branch with the `archived` option
+ * on an archive branch with the `archived` option,
+ * or with `--archive` for one on another Kirby version
  */
 class SnapshotCommand extends Command
 {
@@ -28,7 +29,7 @@ class SnapshotCommand extends Command
 			],
 			'archive' => [
 				'longPrefix'  => 'archive',
-				'description' => 'Folder of an archive on another Kirby version to snapshot instead of this site, e.g. ../getkirby-v38'
+				'description' => 'Folder of an archive on another Kirby version to snapshot instead of this site, e.g. ../getkirby-v4'
 			],
 			'php' => [
 				'longPrefix'  => 'php',
@@ -71,6 +72,12 @@ class SnapshotCommand extends Command
 		$archive = $cli->arg('archive');
 		$output  = $cli->arg('output') ?: $kirby->root('index') . '/snapshot';
 		$paths   = null;
+
+		// the server runs in the archive folder,
+		// so a relative path would no longer resolve
+		if ($archive && ($archive = realpath($archive)) === false) {
+			throw new Exception('The archive ' . $cli->arg('archive') . ' does not exist');
+		}
 
 		if ($file = $cli->arg('urls')) {
 			if (is_file($file) === false) {
