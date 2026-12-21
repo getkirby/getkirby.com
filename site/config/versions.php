@@ -21,7 +21,7 @@ return [
 	],
 	'3.5' => [
 		'title'       => 'Kirby 3.5',
-		'hasDocs'     => true,
+		'hasDocs'     => false,
 		'mainVersion' => '3',
 		'since'       => 'Dec 2020 - Nov 2021',
 		'description' => 'has reached its end of life and is no longer supported by us.',
@@ -30,7 +30,7 @@ return [
 	],
 	'3.6' => [
 		'title'       => 'Kirby 3.6',
-		'hasDocs'     => true,
+		'hasDocs'     => false,
 		'mainVersion' => '3',
 		'since'       => 'Nov 2021 - June 2022',
 		'description' => 'has reached its end of life and is no longer supported by us.',
@@ -39,7 +39,7 @@ return [
 	],
 	'3.7' => [
 		'title'       => 'Kirby 3.7',
-		'hasDocs'     => true,
+		'hasDocs'     => false,
 		'mainVersion' => '3',
 		'since'       => 'June 2022 - Oct 2022',
 		'description' => 'has reached its end of life and is no longer supported by us.',
@@ -48,7 +48,7 @@ return [
 	],
 	'3.8' => [
 		'title'       => 'Kirby 3.8',
-		'hasDocs'     => true,
+		'hasDocs'     => false,
 		'mainVersion' => '3',
 		'since'       => 'Oct 2022 - Jan 2023',
 		'description' => 'is not the most current version of Kirby and should not be used for new projects.',
