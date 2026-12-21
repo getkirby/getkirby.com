@@ -51,7 +51,7 @@ class ReferenceClassesPage extends SectionPage
 		// Add shortlink to overview and
 		// class alias page as listed children
 		$children[] = [
-			'slug'     => Str::random(3),
+			'slug'     => '_separator',
 			'template' => 'separator',
 			'num'      => 0
 		];
