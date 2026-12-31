@@ -83,7 +83,15 @@ Once the default language is defined, you can add more languages as secondary la
 <info>
 If you encounter issues with functions like `strftime` that depend on the locale setting, you might have to add a suffix to the locale code that specifies the encoding format. Depending on your operating system and setup, try adding e.g. `.utf-8` to your locale codes. Some operating systems however use different notations such as `.UTF-8` or `.UTF8`.
 
-You can list all available locales on your system by typing `locale -a` on the command line.
+You can list all available locales on your system by typing `locale -a` on the command line. If the results differ between environments, you can force PHP to figure out the correct spelling for your environment:
+
+```php "/site/languages/en.php | excerpt"
+...
+	'locale' => setlocale(LC_ALL, ['en_US.UTF-8', 'en_US.utf-8', 'en_US.utf8']) ?: 'en_US'
+...
+
+This line will test which spelling is correct and fall bak to `en_US`.
+```
 </info>
 
 ## Manage languages in the Panel
