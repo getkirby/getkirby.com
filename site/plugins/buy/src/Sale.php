@@ -4,6 +4,7 @@ namespace Kirby\Buy;
 
 use DateTime;
 use DateTimeZone;
+use Kirby\Data\Json;
 
 class Sale
 {
@@ -15,16 +16,15 @@ class Sale
 
 	public function __construct()
 	{
-		$options = option('buy.sale', []);
+		$file    = kirby()->root('config') . '/sale.json';
+		$options = is_file($file) ? Json::read($file) : [];
 
 		// ensure that all calls to methods of this class base their logic on the
 		// same timestamp to avoid off-by-one errors in the second of a date change
 		static::$time ??= time();
 
-		// calculate timestamps in UTC,
-		// even if the server uses a different timezone
-		$this->start    = strtotime(($options['start'] ?? '1970-01-01') . ' 00:00Z');
-		$this->end      = strtotime(($options['end'] ?? '1970-01-01') . ' 24:00Z');
+		$this->start    = $options['start']    ?? 0;
+		$this->end      = $options['end']      ?? 0;
 		$this->discount = $options['discount'] ?? 0;
 	}
 
