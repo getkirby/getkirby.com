@@ -8,3 +8,4 @@ Some providers have created dedicated guides how to install Kirby on their serve
 - (link: https://docs.fortrabbit.com/guides/kirby text: Installation on fortrabbit)
 - (link: https://www.rosehosting.com/blog/how-to-install-kirby-cms-on-ubuntu-18-04/ text: Installation on RoseHosting)
 - (link: https://www.alwaysdata.com/en/marketplace/kirby/ text: Installation on alwaysdata (from Marketplace))
+- (link: https://arabyhost.com/en/hosting/kirby/ text: Installation on ArabyHost (English and Arabic))
